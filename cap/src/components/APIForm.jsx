@@ -26,7 +26,12 @@ function APIForm(inputs, handleChange, onSubmit) {
               />
               <br></br>
               <br></br>
-              <p> {inputsInfo[index]}</p>
+              <p> {inputsInfo[0]}</p>
+              <p> {inputsInfo[1]}</p>
+              <p> {inputsInfo[2]}</p>
+              <p> {inputsInfo[3]}</p>
+              <p> {inputsInfo[4]}</p>
+              <p> {inputsInfo[5]}</p>
             </li>
           ))}
       </form>
@@ -36,3 +41,5 @@ function APIForm(inputs, handleChange, onSubmit) {
     </div>
   );
 }
+
+export default APIForm

@@ -13,9 +13,9 @@ const Gallery = ({ images }) => {
                 width="500"
               />
             </div>
-          )) // This closes the .map()
+          )) 
         ) : (
-          // This colon starts the "else" part of your ternary
+          
           <div>
             <h3>You haven't made a screenshot yet!</h3>
           </div>

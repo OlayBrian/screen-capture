@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import APIForm from "./Components/APIForm";
 import Gallery from "./Components/Gallery";
@@ -6,7 +6,12 @@ import Gallery from "./Components/Gallery";
 const ACCESS_KEY = import.meta.env.VITE_APP_ACCESS_KEY;
 
 function App() {
+  useEffect(() => {
+    getQuota();
+  }, []);
   const [prevImages, setPrevImages] = useState([]);
+  const [quota, setQuota] = useState(null); // Quota state stays here
+  const [currentImage, setCurrentImage] = useState(null);
   const [inputs, setInputs] = useState({
     url: "",
     format: "",
@@ -16,7 +21,13 @@ function App() {
     height: "",
   });
 
-  const [currentImage, setCurrentImage] = useState(null);
+  const getQuota = async () => {
+    const response = await fetch(
+      "https://api.apiflash.com/v1/urltoimage/quota?access_key=" + ACCESS_KEY,
+    );
+    const result = await response.json();
+    setQuota(result); // This updates the quota state
+  };
 
   const submitForm = (e) => {
     e.preventDefault();
@@ -65,6 +76,7 @@ function App() {
       setCurrentImage(json.url);
       setPrevImages((images) => [...images, json.url]);
       reset();
+      getQuota(); // Refresh the quota after every screenshot
     }
   };
 
@@ -81,6 +93,13 @@ function App() {
 
   return (
     <div className="whole-page">
+      {quota && (
+        <div className="container">
+          <p className="quota">
+            Remaining API calls: {quota.remaining} out of {quota.limit}
+          </p>
+        </div>
+      )}
       <h1>Build Your Own Screenshot! 📸</h1>
       <APIForm
         inputs={inputs}
@@ -101,7 +120,7 @@ function App() {
         <h3>Current Query:</h3>
         <code>{`https://api.apiflash.com/v1/urltoimage?access_key=ACCESS_KEY&url=${inputs.url}`}</code>
       </div>
-      
+
       <Gallery images={prevImages} />
     </div>
   );
